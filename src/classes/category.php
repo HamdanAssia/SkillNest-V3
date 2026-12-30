@@ -5,9 +5,9 @@ class Category
 {
     public int $id;
     public string $name;
-    public string $description;
+    public ?string $description;
 
-    public function __construct(int $id, string $name, string $description)
+    public function __construct(int $id, string $name, ?string $description = null)
     {
         $this->id = $id;
         $this->name = $name;
