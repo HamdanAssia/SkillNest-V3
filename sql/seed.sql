@@ -1,6 +1,6 @@
 SET NAMES utf8mb4;
 
-USE skillnest
+USE skillnest;
 
 INSERT INTO categories (nom) VALUES
 ('Dévelopment Web'),
@@ -37,4 +37,29 @@ VALUES
 ('Docker pour développeurs', 'Conteneuriser ses applications pas à pas', 'Youssef Alaoui', 'intermediaire', 'fr', 16, 249.00, NULL, 0, 'brouillon', NULL, 1),
 ('Deep Learning Intro', 'Neural networks with Python and TensorFlow', 'Nadia Chraibi', 'avance', 'en', 32, 549.00, NULL, 0, 'brouillon', NULL, 2),
 ('أساسيات التصميم', 'مبادئ التصميم والألوان للمبتدئين', 'Mehdi Fassi', 'debutant', 'ar', 9, 89.00, NULL, 0, 'brouillon', NULL, 3),
-('SEO avancé', 'Optimiser le référencement naturel', 'Karim Lahlou', 'avance', 'fr', 14, 299.00, NULL, 0, 'brouillon', NULL, 4);
+('SEO avancé', 'Optimiser le référencement naturel', 'Karim Lahlou', 'avance', 'fr', 14, 299.00, NULL, 0, 'brouillon', NULL, 4),
+('Git et GitHub', 'Versionner et partager son code', 'Sara Benali', 'debutant', 'fr', 6, 0.00, NULL, 0, 'brouillon', NULL, 1);
+
+set @hash = '$2y$12$.Fzdw2Ep7O5GkjKq0FceeOXzbEct05bF6F5Tko/DVjUGJ2BxwalnK';
+
+INSERT INTO users (nom, email, password, role) VALUES ('Admin', 'admin@skillnest.ma', @hash, 'admin');
+
+INSERT INTO users (nom, email, password) VALUES 
+('Amine', 'amine@skillnest.ma', @hash),
+('Salma', 'salma@skillnest.ma', @hash),
+('Yassine', 'yassine@skillnest.ma', @hash),
+('Hiba', 'hiba@skillnest.ma', @hash),
+('Omar', 'omar@skillnest.ma', @hash),
+('Sara', 'sara@skillnest.ma', @hash),
+('Mehdi', 'mehdi@skillnest.ma', @hash),
+('Nour', 'nour@skillnest.ma', @hash);
+
+INSERT INTO enrollments (id_user, id_courses, progression) VALUES
+(2,1,80), (2,2,40), (2,7,100), (2,10,0),
+(3,1,20), (3,6,60), (3,7,30),
+(4,4,10), (4,13,0), (4,18,50),
+(5,7,70), (5,8,15), (5,16,0),
+(6,1,100), (6,19,25),
+(7,3,45), (7,5,0),
+(8,7,90), (8,20,35),
+(9,10,5);
