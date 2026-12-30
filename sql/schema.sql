@@ -15,16 +15,16 @@ CREATE TABLE categories (
 );
 
 CREATE TABLE courses (
-    id_courses INT PRIMARY KEY AUTO_INCREMENT,
-    titre VARCHAR(100) NOT NULL,
-    description VARCHAR(100) NOT NULL,
-    formateur VARCHAR(20) NOT NULL,
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    titre VARCHAR(150) NOT NULL,
+    description VARCHAR(255) NOT NULL,
+    formateur VARCHAR(100) NOT NULL,
     niveau ENUM('debutant', 'intermediaire', 'avance') NOT NULL,
     langue ENUM('fr', 'ar', 'en') NOT NULL DEFAULT 'fr',
     duree_heures INT NOT NULL CHECK( duree_heures > 0),
     prix DECIMAL(8,2) NOT NULL DEFAULT 0 CHECK ( prix >= 0),
     note DECIMAL(2,1) NULL CHECK(note BETWEEN 0 AND 5),
-    students_count INT NOT NULL DEFAULT 0 CHECK ( students_count >= 0),
+    inscrits INT NOT NULL DEFAULT 0 CHECK ( inscrits >= 0),
     etat ENUM('publie', 'brouillon') NOT NULL DEFAULT 'brouillon',
     date_publication DATE NULL,
     category_id INT NOT NULL,
@@ -37,24 +37,13 @@ CREATE TABLE courses (
 );
 
 CREATE TABLE users (
-    id_users INT PRIMARY KEY AUTO_INCREMENT,
-    name VARCHAR(100) NOT NULL,
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nom VARCHAR(100) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     role ENUM('apprenant', 'admin') NOT NULL DEFAULT 'apprenant',
-    date_creation   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    date_creation   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
     
-);
-
-CREATE TABLE lessons (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    course_id INT NOT NULL,
-    titre VARCHAR(100) not null,
-    position INT NOT NULL CHECK (position > 0),
-    duree_lesson INT NOT NULL CHECK( duree_lesson > 0),
-    UNIQUE (course_id, position),
-
-    FOREIGN KEY (course_id) REFERENCES courses(id_courses) ON DELETE cascade
 );
 
 CREATE TABLE enrollments (
@@ -65,6 +54,6 @@ CREATE TABLE enrollments (
     progression INT NOT NULL DEFAULT 0 CHECK ( progression BETWEEN 0 AND 100),
     UNIQUE (id_user, id_courses),
 
-    FOREIGN KEY (id_user) REFERENCES users(id_users) ON DELETE CASCADE,
-    FOREIGN KEY (id_courses) REFERENCES courses(id_courses) ON DELETE RESTRICT
+    FOREIGN KEY (id_user) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (id_courses) REFERENCES courses(id) ON DELETE RESTRICT
 )

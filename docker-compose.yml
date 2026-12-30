@@ -3,7 +3,7 @@ services:
     build: .
     container_name: skillnest-php
     ports:
-      - "8081:80"
+      - "8082:80"
     volumes:
       - ./src:/var/www/html
     depends_on:
@@ -15,7 +15,7 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: root
     ports:
-      - "3307:3306"
+      - "3309:3306"
     volumes:
       - skillnest_v3_data:/var/lib/mysql
       - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
